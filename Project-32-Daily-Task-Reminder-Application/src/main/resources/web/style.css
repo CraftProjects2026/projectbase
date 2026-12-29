@@ -1,0 +1,115 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #263b80;
+}
+
+p {
+    text-align: center;
+    color: #666;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+input, textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+button {
+    background: #3156bd;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 4px;
+}
+
+button:hover {
+    background: #203d91;
+}
+
+.filters {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.task {
+    background: #f7f9fc;
+    border-left: 5px solid #3156bd;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.task.completed {
+    border-left-color: green;
+    opacity: 0.7;
+}
+
+.task h3 {
+    margin-top: 0;
+}
+
+.task button {
+    font-size: 13px;
+}
+
+.delete {
+    background: #d93636;
+}
+
+.complete {
+    background: #269b57;
+}
+
+.edit {
+    background: #e49a22;
+}
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .filters button {
+        margin: 3px;
+    }
+}

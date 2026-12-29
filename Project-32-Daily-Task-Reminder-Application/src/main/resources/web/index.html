@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Task Reminder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Daily Task Reminder</h1>
+    <p>Organize your daily activities and never miss a task!</p>
+
+    <div class="form">
+
+        <input type="text" id="title"
+               placeholder="Enter Task Title">
+
+        <textarea id="description"
+                  placeholder="Enter Task Description"></textarea>
+
+        <label>Task Date</label>
+        <input type="date" id="date">
+
+        <label>Reminder Time</label>
+        <input type="time" id="time">
+
+        <button onclick="addTask()">Add Task</button>
+
+    </div>
+
+    <div class="filters">
+
+        <button onclick="loadTasks('all')">All Tasks</button>
+        <button onclick="loadTasks('pending')">Pending</button>
+        <button onclick="loadTasks('completed')">Completed</button>
+
+    </div>
+
+    <input type="text" id="search"
+           placeholder="Search tasks..."
+           onkeyup="displayTasks()">
+
+    <h2>My Tasks</h2>
+
+    <div id="taskList"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
