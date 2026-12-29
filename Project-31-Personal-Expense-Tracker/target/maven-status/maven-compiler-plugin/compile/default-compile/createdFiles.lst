@@ -1,0 +1,4 @@
+com\expense\Transaction.class
+com\expense\TransactionDAO.class
+com\expense\DBConnection.class
+com\expense\PersonalExpenseTracker.class

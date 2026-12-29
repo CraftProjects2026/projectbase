@@ -1,0 +1,55 @@
+package com.expense;
+
+import java.sql.Date;
+
+public class Transaction {
+
+    private int id;
+    private String title;
+    private double amount;
+    private String type;
+    private String category;
+    private String description;
+    private Date date;
+
+    public Transaction(int id, String title, double amount,
+                       String type, String category,
+                       String description, Date date) {
+
+        this.id = id;
+        this.title = title;
+        this.amount = amount;
+        this.type = type;
+        this.category = category;
+        this.description = description;
+        this.date = date;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Date getDate() {
+        return date;
+    }
+}
