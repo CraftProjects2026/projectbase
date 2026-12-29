@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Online Quiz Application</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Online Quiz Application</h1>
+        <p>Test Your Knowledge</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Student Registration -->
+
+        <section id="startSection" class="card">
+
+            <h2>Welcome to Online Quiz</h2>
+
+            <p>Enter your name to start the quiz.</p>
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter Your Name"
+                maxlength="100"
+                required
+            >
+
+            <button id="startBtn">
+                Start Quiz
+            </button>
+
+        </section>
+
+        <!-- Quiz Section -->
+
+        <section id="quizSection" class="card hidden">
+
+            <div class="quiz-header">
+
+                <h2>Quiz Questions</h2>
+
+                <span id="progress">Question 1</span>
+
+            </div>
+
+            <form id="quizForm">
+
+                <div id="questionsContainer"></div>
+
+                <button type="submit" id="submitBtn">
+                    Submit Quiz
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Result Section -->
+
+        <section id="resultSection" class="card hidden">
+
+            <h2>Quiz Result</h2>
+
+            <div id="resultDetails"></div>
+
+            <div id="reviewContainer"></div>
+
+            <button id="restartBtn">
+                Take Quiz Again
+            </button>
+
+        </section>
+
+        <!-- Previous Results -->
+
+        <section class="card">
+
+            <h2>Previous Quiz Results</h2>
+
+            <button id="loadResultsBtn">
+                View Previous Results
+            </button>
+
+            <div id="previousResults"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Online Quiz Application | Java Servlet + MySQL</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
