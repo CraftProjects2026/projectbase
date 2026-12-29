@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Simple Appointment Booking System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Appointment Booking</h1>
+
+    <p class="subtitle">
+        Book your appointment easily and quickly.
+    </p>
+
+    <div id="successMessage" class="success-message">
+        Appointment booked successfully!
+        <p id="appointmentId"></p>
+    </div>
+
+    <form action="appointments/book" method="post">
+
+        <label>Customer Name</label>
+
+        <input type="text"
+               name="customerName"
+               placeholder="Enter your full name"
+               required maxlength="100">
+
+        <label>Email Address</label>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter your email"
+               required maxlength="100">
+
+        <label>Phone Number</label>
+
+        <input type="tel"
+               name="phone"
+               placeholder="Enter 10-digit phone number"
+               pattern="[6-9][0-9]{9}"
+               maxlength="10"
+               required>
+
+        <label>Appointment Date</label>
+
+        <input type="date"
+               id="appointmentDate"
+               name="appointmentDate"
+               required>
+
+        <label>Appointment Time</label>
+
+        <input type="time"
+               name="appointmentTime"
+               required>
+
+        <label>Appointment Purpose</label>
+
+        <textarea name="purpose"
+                  rows="4"
+                  placeholder="Enter appointment purpose"
+                  required maxlength="255"></textarea>
+
+        <button type="submit" class="submit-btn">
+            Book Appointment
+        </button>
+
+    </form>
+
+    <a href="appointments/list" class="view-btn">
+        View All Appointments
+    </a>
+
+</div>
+
+<script>
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("success") === "1") {
+
+        document.getElementById("successMessage").style.display = "block";
+
+        document.getElementById("appointmentId").innerText =
+            "Your Appointment ID: " + params.get("id");
+    }
+
+    // Prevent selecting past dates
+    const dateInput = document.getElementById("appointmentDate");
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+
+    const day = String(today.getDate()).padStart(2, "0");
+
+    dateInput.min = `${year}-${month}-${day}`;
+
+</script>
+
+</body>
+</html>
