@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Leave Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Employee Leave Management System</h1>
+
+        <p class="subtitle">
+            Apply for leave and track your application status
+        </p>
+
+        <div class="menu">
+
+            <a href="leave">Leave History</a>
+
+            <a href="admin">Admin Dashboard</a>
+
+        </div>
+
+        <div class="form-container">
+
+            <h2>Apply for Leave</h2>
+
+            <form action="leave" method="post">
+
+                <label>Employee Code</label>
+
+                <input
+                    type="text"
+                    name="employeeCode"
+                    placeholder="Example: EMP101"
+                    required
+                >
+
+                <label>Leave Type</label>
+
+                <select name="leaveType" required>
+
+                    <option value="">Select Leave Type</option>
+
+                    <option value="Casual Leave">Casual Leave</option>
+
+                    <option value="Sick Leave">Sick Leave</option>
+
+                    <option value="Earned Leave">Earned Leave</option>
+
+                    <option value="Emergency Leave">Emergency Leave</option>
+
+                </select>
+
+                <label>From Date</label>
+
+                <input
+                    type="date"
+                    name="fromDate"
+                    id="fromDate"
+                    required
+                >
+
+                <label>To Date</label>
+
+                <input
+                    type="date"
+                    name="toDate"
+                    id="toDate"
+                    required
+                >
+
+                <label>Reason for Leave</label>
+
+                <textarea
+                    name="reason"
+                    placeholder="Enter your leave reason"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Submit Leave Application
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const today = new Date().toLocaleDateString("en-CA");
+
+        const fromDate = document.getElementById("fromDate");
+        const toDate = document.getElementById("toDate");
+
+        fromDate.min = today;
+        toDate.min = today;
+
+        fromDate.addEventListener("change", function () {
+            toDate.min = fromDate.value;
+
+            if (toDate.value && toDate.value < fromDate.value) {
+                toDate.value = fromDate.value;
+            }
+        });
+
+        const params = new URLSearchParams(window.location.search);
+
+        const message = params.get("message");
+
+        if (message) {
+            document.getElementById("message").textContent =
+                message.replace(/\+/g, " ");
+
+            document.getElementById("message").className = "success";
+        }
+
+    </script>
+
+</body>
+
+</html>
