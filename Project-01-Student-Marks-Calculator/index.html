@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Marks Calculator | StudentHub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+
+            <div>
+                <h2>Student<span>Hub</span></h2>
+                <p>ACADEMIC MANAGEMENT</p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <span class="status-dot"></span>
+            <span>Student Portal</span>
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-container">
+
+        <!-- Page Heading -->
+        <section class="welcome-section">
+
+            <div>
+                <p class="eyebrow">ACADEMIC TOOLS / RESULTS</p>
+
+                <h1>Student Marks Calculator</h1>
+
+                <p class="subtitle">
+                    Calculate marks, track academic performance,
+                    and generate results instantly.
+                </p>
+            </div>
+
+            <div class="welcome-icon">📚</div>
+
+        </section>
+
+        <!-- Dashboard -->
+        <div class="dashboard-grid">
+
+            <!-- Student Input Form -->
+            <section class="card input-card">
+
+                <div class="card-heading">
+                    <div class="heading-icon">✏️</div>
+
+                    <div>
+                        <h2>Enter Student Details</h2>
+                        <p>Fill in the information below</p>
+                    </div>
+                </div>
+
+                <form id="marksForm">
+
+                    <!-- Student Information -->
+                    <div class="form-section-title">
+                        <span class="section-number">01</span>
+                        <span>PERSONAL INFORMATION</span>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="name">Student Name</label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter full name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regno">Register Number</label>
+
+                            <input
+                                type="text"
+                                id="regno"
+                                placeholder="e.g. BCA001"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <!-- Subject Marks -->
+                    <div class="form-section-title marks-title">
+                        <span class="section-number">02</span>
+                        <span>SUBJECT-WISE MARKS</span>
+                    </div>
+
+                    <p class="helper-text">
+                        Enter marks obtained out of 100 in each subject.
+                    </p>
+
+                    <div class="marks-grid">
+
+                        <div class="form-group">
+                            <label for="m1">Subject 01</label>
+                            <input type="number" id="m1"
+                                placeholder="0 – 100"
+                                min="0" max="100" step="any" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="m2">Subject 02</label>
+                            <input type="number" id="m2"
+                                placeholder="0 – 100"
+                                min="0" max="100" step="any" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="m3">Subject 03</label>
+                            <input type="number" id="m3"
+                                placeholder="0 – 100"
+                                min="0" max="100" step="any" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="m4">Subject 04</label>
+                            <input type="number" id="m4"
+                                placeholder="0 – 100"
+                                min="0" max="100" step="any" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="m5">Subject 05</label>
+                            <input type="number" id="m5"
+                                placeholder="0 – 100"
+                                min="0" max="100" step="any" required>
+                        </div>
+                        <!-- Error Message -->
+<div id="errorMessage" class="error-message" role="alert"></div>
+
+<!-- Form Buttons -->
+<div class="form-actions">
+
+    <button type="reset" class="btn btn-secondary" id="resetBtn">
+        ↻ &nbsp; Clear Form
+    </button>
+
+    <button type="submit" class="btn btn-primary">
+        Calculate Results &nbsp; →
+    </button>
+
+</div>
+
+</form>
+
+  </section>
+
+            <!-- Result Summary -->
+            <section class="card result-card">
+
+                <div class="card-heading">
+                    <div class="heading-icon result-heading-icon">
+                        📊
+                    </div>
+
+                    <div>
+                        <h2>Result Summary</h2>
+                        <p>Your academic performance</p>
+                    </div>
+                </div>
+
+                <!-- Initial Empty State -->
+                <div id="emptyState" class="empty-state">
+
+                    <div class="empty-illustration">
+                        <div class="illustration-circle">📋</div>
+                    </div>
+
+                    <h3>Ready to Calculate?</h3>
+
+                    <p>
+                        Enter student details and subject marks,
+                        then click the Calculate Results button
+                        to see the result here.
+                    </p>
+
+                    <div class="empty-hint">
+                        <span>💡</span>
+                        <span>
+                            All subjects are evaluated out of 100 marks.
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Calculated Result -->
+                <div id="resultContent" class="result-content" hidden>
+
+                    <div class="student-result-header">
+
+                        <div class="avatar" id="studentAvatar">S</div>
+
+                        <div class="student-result-info">
+                            <h3 id="resultName">Student Name</h3>
+                            <p id="resultRegno">Register Number</p>
+                        </div>
+
+                        <span id="resultBadge" class="result-badge">
+                            PASS
+                        </span>
+
+                    </div>
+
+                    <!-- Percentage Card -->
+                    <div class="score-panel">
+
+                        <p class="score-label">OVERALL PERCENTAGE</p>
+
+                        <div class="score-line">
+                            <span id="percentage">0%</span>
+                            <span class="score-out-of">/ 100%</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div id="progressBar" class="progress-bar"></div>
+                        </div>
+
+                        <p id="gradeText" class="grade-text">Grade: -</p>
+
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="stats-grid">
+
+                        <div class="stat-box">
+                            <span class="stat-icon">🎯</span>
+                            <p>Total Marks</p>
+                            <h3 id="totalMarks">0 <small>/ 500</small></h3>
+                        </div>
+
+                        <div class="stat-box">
+                            <span class="stat-icon">📘</span>
+                            <p>Subjects Passed</p>
+                            <h3 id="subjectsPassed">0 <small>/ 5</small></h3>
+                        </div>
+
+                    </div>
+
+                    <!-- Subject Performance -->
+                    <div class="subject-results">
+                        <h3>Subject Performance</h3>
+                        <div id="subjectList"></div>
+                    </div>
+
+                    <!-- Print Button -->
+                    <button type="button"
+                        id="printBtn"
+                        class="btn btn-primary print-btn">
+                        🖨 &nbsp; Print Marks Card
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 StudentHub · Student Marks Calculator</p>
+            <p>Built with HTML, CSS & JavaScript</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+<script src="script.js"></script>
+ </body> 
+</html>
