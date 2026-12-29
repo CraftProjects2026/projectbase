@@ -1,0 +1,5 @@
+com\registration\DBConnection.class
+com\registration\DeleteStudentServlet.class
+com\registration\ViewStudentsServlet.class
+com\registration\RegisterServlet.class
+com\registration\UpdateStudentServlet.class
