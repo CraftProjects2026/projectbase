@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Feedback Collection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Online Feedback System</h1>
+    <p class="subtitle">Share your valuable feedback with us</p>
+
+    <div id="successMessage" class="success-message">
+        Feedback submitted successfully!
+    </div>
+
+    <form action="feedback/submit" method="post">
+
+        <label>Student Name</label>
+        <input type="text" name="studentName"
+               placeholder="Enter your name" required>
+
+        <label>Register Number</label>
+        <input type="text" name="registerNumber"
+               placeholder="Enter register number" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter email address" required>
+
+        <label>Feedback Category</label>
+        <select name="category" id="category" required>
+            <option value="">Select Category</option>
+            <option value="Faculty">Faculty</option>
+            <option value="Course">Course</option>
+            <option value="Facilities">Facilities</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <!-- Faculty Name is mandatory for every category -->
+        <div id="facultySection">
+
+            <label>Faculty Name</label>
+            <input type="text"
+                   name="facultyName"
+                   id="facultyName"
+                   placeholder="Enter faculty name"
+                   required>
+
+        </div>
+
+        <label>Give Your Rating</label>
+
+        <div class="rating-options">
+
+            <label>
+                <input type="radio" name="rating" value="1" required>
+                1 - Poor
+            </label>
+
+            <label>
+                <input type="radio" name="rating" value="2">
+                2 - Fair
+            </label>
+
+            <label>
+                <input type="radio" name="rating" value="3">
+                3 - Good
+            </label>
+
+            <label>
+                <input type="radio" name="rating" value="4">
+                4 - Very Good
+            </label>
+
+            <label>
+                <input type="radio" name="rating" value="5">
+                5 - Excellent
+            </label>
+
+        </div>
+
+        <label>Comments / Suggestions</label>
+
+        <textarea name="comments" rows="5"
+                  placeholder="Write your feedback here..."
+                  required></textarea>
+
+        <button type="submit" class="submit-btn">
+            Submit Feedback
+        </button>
+
+    </form>
+
+    <p class="admin-link">
+        <a href="feedback/admin">View Admin Dashboard</a>
+    </p>
+
+</div>
+
+<script>
+
+    // Display success message
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("success") === "1") {
+        document.getElementById("successMessage").style.display = "block";
+    }
+
+</script>
+
+</body>
+</html>
