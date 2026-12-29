@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student ID Card Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student ID Card Generator</h1>
+
+        <p>Enter student details to generate an ID card.</p>
+
+        <form action="/generate" method="post" id="studentForm">
+
+            <label>Student Name</label>
+            <input type="text" name="name" required>
+
+            <label>Student ID / USN</label>
+            <input type="text" name="studentId" required>
+
+            <label>Course</label>
+
+            <select name="course" required>
+
+                <option value="">Select Course</option>
+                <option>BCA</option>
+                <option>BBA</option>
+                <option>BCOM</option>
+                <option>BSc</option>
+                <option>MCA</option>
+                <option>MSc Computer Science</option>
+
+            </select>
+
+            <label>Department</label>
+            <input type="text" name="department" required>
+
+            <label>Academic Year</label>
+            <input type="text" name="year"
+                   placeholder="2026-2027" required>
+
+            <label>Date of Birth</label>
+            <input type="date" name="dob" required>
+
+            <label>Blood Group</label>
+
+            <select name="bloodGroup" required>
+
+                <option value="">Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+
+            </select>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone"
+                   pattern="[0-9]{10}"
+                   maxlength="10" required>
+
+            <button type="submit">Generate ID Card</button>
+
+        </form>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
