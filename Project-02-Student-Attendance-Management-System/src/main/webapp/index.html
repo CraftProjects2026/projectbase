@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Attendance Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Attendance Management System</h1>
+
+        <p class="subtitle">
+            Manage student registration and daily attendance
+        </p>
+
+        <!-- Student Registration -->
+
+        <div class="card">
+
+            <h2>Student Registration</h2>
+
+            <form action="students" method="post">
+
+                <label>Register Number</label>
+
+                <input type="text"
+                       name="registerNumber"
+                       placeholder="Enter Register Number"
+                       required>
+
+                <label>Student Name</label>
+
+                <input type="text"
+                       name="studentName"
+                       placeholder="Enter Student Name"
+                       required>
+
+                <label>Course</label>
+
+                <select name="course" required>
+
+                    <option value="">Select Course</option>
+
+                    <option value="BCA">BCA</option>
+
+                    <option value="BSc">BSc</option>
+
+                    <option value="MSc">MSc</option>
+
+                    <option value="MCA">MCA</option>
+
+                </select>
+
+                <button type="submit">
+                    Register Student
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Attendance Management -->
+
+        <div class="card">
+
+            <h2>Mark Attendance</h2>
+
+            <form action="attendance" method="post">
+
+                <label>Register Number</label>
+
+                <input type="text"
+                       name="registerNumber"
+                       placeholder="Enter Register Number"
+                       required>
+
+                <label>Attendance Status</label>
+
+                <select name="status" required>
+
+                    <option value="">Select Status</option>
+
+                    <option value="Present">Present</option>
+
+                    <option value="Absent">Absent</option>
+
+                </select>
+
+                <button type="submit">
+                    Submit Attendance
+                </button>
+
+            </form>
+
+        </div>
+
+        <footer>
+
+            Student Attendance Management System
+
+        </footer>
+
+    </div>
+
+    <script src="toast.js"></script>
+    
+</body>
+
+</html>
