@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Online Voting System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Online Voting System</h1>
+
+    <p class="subtitle">
+        Student Council Election - Demo
+    </p>
+
+    <div id="successMessage" class="success-message">
+        Your vote has been submitted successfully!
+    </div>
+
+    <div class="notice">
+        <strong>Instructions:</strong>
+        <ul>
+            <li>Enter your voter name and voter ID.</li>
+            <li>Select only one candidate.</li>
+            <li>Once submitted, your vote cannot be changed.</li>
+            <li>Each voter ID can vote only once.</li>
+        </ul>
+    </div>
+
+    <form action="voting/vote" method="post">
+
+        <label>Voter Name</label>
+
+        <input type="text"
+               name="voterName"
+               placeholder="Enter your name"
+               maxlength="100"
+               required>
+
+        <label>Voter ID</label>
+
+        <input type="text"
+               name="voterId"
+               placeholder="Enter your voter ID"
+               maxlength="50"
+               required>
+
+        <h3 class="candidate-heading">
+            Select Your Candidate
+        </h3>
+
+        <div class="candidate-card">
+
+            <label class="candidate">
+                <input type="radio"
+                       name="candidateId"
+                       value="1"
+                       required>
+
+                <div>
+                    <h3>Rahul Kumar</h3>
+                    <p>Team Alpha</p>
+                    <small>Development and Innovation</small>
+                </div>
+            </label>
+
+        </div>
+
+        <div class="candidate-card">
+
+            <label class="candidate">
+                <input type="radio"
+                       name="candidateId"
+                       value="2">
+
+                <div>
+                    <h3>Priya Sharma</h3>
+                    <p>Team Beta</p>
+                    <small>Education and Student Welfare</small>
+                </div>
+            </label>
+
+        </div>
+
+        <div class="candidate-card">
+
+            <label class="candidate">
+                <input type="radio"
+                       name="candidateId"
+                       value="3">
+
+                <div>
+                    <h3>Amit Kumar</h3>
+                    <p>Team Gamma</p>
+                    <small>Sports and Cultural Activities</small>
+                </div>
+            </label>
+
+        </div>
+
+        <button type="submit" class="vote-btn">
+            Submit My Vote
+        </button>
+
+    </form>
+
+    <a href="voting/results" class="results-btn">
+        View Voting Results
+    </a>
+
+    <p class="footer">
+        Online Voting System - Academic Demo Project
+    </p>
+
+</div>
+
+<script>
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("success") === "1") {
+        document.getElementById("successMessage").style.display = "block";
+    }
+
+</script>
+
+</body>
+</html>
