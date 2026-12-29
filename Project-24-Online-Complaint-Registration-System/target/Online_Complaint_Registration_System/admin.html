@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h2>Administrator Login</h2>
+
+        <form action="admin" method="post">
+
+            <input type="hidden" name="action" value="login">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit" class="btn">
+                Login
+            </button>
+
+        </form>
+
+        <p id="errorMessage"></p>
+
+        <a href="index.html">Back to Home</a>
+
+    </div>
+
+    <script>
+
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("error") === "invalid") {
+
+            document.getElementById("errorMessage").textContent =
+                "Invalid username or password.";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
