@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Attendance System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Employee Attendance System</h1>
+
+        <p class="subtitle">
+            Manage and track employee attendance
+        </p>
+
+        <div class="menu">
+
+            <a href="employees">View Employees</a>
+
+            <a href="attendance">Attendance Records</a>
+
+        </div>
+
+        <div class="form-container">
+
+            <h2>Mark Employee Attendance</h2>
+
+            <form action="attendance" method="post">
+
+                <label>Employee Code</label>
+
+                <input
+                    type="text"
+                    name="employeeCode"
+                    placeholder="Example: EMP101"
+                    required
+                >
+
+                <label>Attendance Date</label>
+
+                <input
+                    type="date"
+                    name="attendanceDate"
+                    id="attendanceDate"
+                    required
+                >
+
+                <label>Attendance Status</label>
+
+                <select name="status" required>
+
+                    <option value="">Select Status</option>
+
+                    <option value="Present">Present</option>
+
+                    <option value="Absent">Absent</option>
+
+                    <option value="Leave">Leave</option>
+
+                </select>
+
+                <label>Remarks</label>
+
+                <textarea
+                    name="remarks"
+                    placeholder="Enter remarks (optional)"
+                ></textarea>
+
+                <button type="submit">
+                    Mark Attendance
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        document.getElementById("attendanceDate").value =
+            new Date().toLocaleDateString("en-CA");
+
+        const params = new URLSearchParams(window.location.search);
+
+        const error = params.get("error");
+
+        const message = document.getElementById("message");
+
+        if (error) {
+            message.textContent = error.replace(/\+/g, " ");
+            message.className = "error";
+        }
+
+    </script>
+
+</body>
+
+</html>
