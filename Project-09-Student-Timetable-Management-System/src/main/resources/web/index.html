@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Timetable Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Timetable Management System</h1>
+
+        <p>Add and manage your weekly class timetable.</p>
+
+        <form action="/add" method="post" id="timetableForm">
+
+            <label>Day</label>
+
+            <select name="day" required>
+                <option value="">Select Day</option>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+            </select>
+
+            <label>Subject Name</label>
+
+            <input type="text"
+                   name="subject"
+                   placeholder="Enter subject name"
+                   required>
+
+            <label>Faculty Name</label>
+
+            <input type="text"
+                   name="faculty"
+                   placeholder="Enter faculty name"
+                   required>
+
+            <label>Classroom Number</label>
+
+            <input type="text"
+                   name="room"
+                   placeholder="Example: Room 101"
+                   required>
+
+            <label>Start Time</label>
+
+            <input type="time"
+                   name="start"
+                   required>
+
+            <label>End Time</label>
+
+            <input type="time"
+                   name="end"
+                   required>
+
+            <button type="submit">
+                Add to Timetable
+            </button>
+
+        </form>
+
+        <a class="view-button" href="/timetable">
+            View Weekly Timetable
+        </a>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
