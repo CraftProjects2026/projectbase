@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Simple Online Examination System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Online Examination System</h1>
+
+    <p>Student Examination Portal</p>
+
+</header>
+
+<main class="container">
+
+    <!-- Student Details -->
+
+    <section id="registrationSection" class="card">
+
+        <h2>Student Registration</h2>
+
+        <p>Enter your details to begin the examination.</p>
+
+        <form id="registrationForm">
+
+            <label>Student Name</label>
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter Student Name"
+                maxlength="100"
+                required
+            >
+
+            <label>Register Number</label>
+
+            <input
+                type="text"
+                id="registerNumber"
+                placeholder="Enter Register Number"
+                maxlength="30"
+                required
+            >
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter Email Address"
+            >
+
+            <button type="submit">
+                Start Examination
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Examination Section -->
+
+    <section id="examSection" class="card hidden">
+
+        <div class="exam-header">
+
+            <h2>Examination Questions</h2>
+
+            <span id="questionCount"></span>
+
+        </div>
+
+        <div class="instructions">
+
+            <h3>Instructions</h3>
+
+            <ul>
+                <li>Read every question carefully.</li>
+                <li>Each question carries one mark unless specified otherwise.</li>
+                <li>Select one option for each question.</li>
+                <li>Unanswered questions receive zero marks.</li>
+                <li>Click Submit Examination when finished.</li>
+            </ul>
+
+        </div>
+
+        <form id="examForm">
+
+            <div id="questionsContainer"></div>
+
+            <button type="submit" id="submitBtn">
+                Submit Examination
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Result Section -->
+
+    <section id="resultSection" class="card hidden">
+
+        <h2>Examination Result</h2>
+
+        <div id="resultDetails"></div>
+
+        <div id="answerReview"></div>
+
+        <button id="restartBtn">
+            Take Examination Again
+        </button>
+
+    </section>
+
+    <!-- Previous Results -->
+
+    <section class="card">
+
+        <h2>Previous Examination Results</h2>
+
+        <button id="loadResultsBtn">
+            View Results
+        </button>
+
+        <div id="previousResults"></div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>Simple Online Examination System</p>
+
+    <p>Java Servlets | JDBC | MySQL</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
