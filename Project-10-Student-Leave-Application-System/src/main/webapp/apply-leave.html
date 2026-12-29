@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply for Leave</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Leave Application</h1>
+
+    <form action="leave" method="post">
+
+        <label>Leave Type</label>
+
+        <select name="leaveType" required>
+            <option value="">Select Leave Type</option>
+            <option>Medical Leave</option>
+            <option>Personal Leave</option>
+            <option>Emergency Leave</option>
+            <option>Other</option>
+        </select>
+
+        <label>From Date</label>
+        <input type="date" name="fromDate" required>
+
+        <label>To Date</label>
+        <input type="date" name="toDate" required>
+
+        <label>Reason for Leave</label>
+        <textarea name="reason" rows="5" required></textarea>
+
+        <button type="submit">Submit Application</button>
+
+    </form>
+
+    <a href="leave-history">View Leave History</a>
+
+    <br><br>
+
+    <a href="logout">Logout</a>
+
+</div>
+
+</body>
+</html>

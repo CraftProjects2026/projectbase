@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Registration</h1>
+
+    <form action="register" method="post">
+
+        <label>Student Name</label>
+        <input type="text" name="studentName" required>
+
+        <label>Register Number</label>
+        <input type="text" name="registerNumber" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <label>Course</label>
+
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option>BCA</option>
+            <option>BBA</option>
+            <option>BCOM</option>
+            <option>BSc</option>
+            <option>MSc</option>
+        </select>
+
+        <label>Semester</label>
+        <input type="number" name="semester" min="1" max="8" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <a href="index.html">Back to Login</a>
+
+</div>
+
+</body>
+</html>
