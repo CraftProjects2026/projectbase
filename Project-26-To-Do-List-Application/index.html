@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Application</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>My To-Do List</h1>
+        <p class="subtitle">Organize your daily tasks</p>
+
+        <!-- Task Input -->
+        <div class="input-section">
+            <input type="text" id="taskInput"
+                   placeholder="Enter your task">
+
+            <button id="addButton" onclick="addTask()">
+                Add Task
+            </button>
+        </div>
+
+        <!-- Task Statistics -->
+        <div class="statistics">
+            <div>
+                <h3 id="totalCount">0</h3>
+                <p>Total Tasks</p>
+            </div>
+
+            <div>
+                <h3 id="pendingCount">0</h3>
+                <p>Pending</p>
+            </div>
+
+            <div>
+                <h3 id="completedCount">0</h3>
+                <p>Completed</p>
+            </div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-section">
+
+            <button class="filter active"
+                    onclick="filterTasks('all', this)">
+                All
+            </button>
+
+            <button class="filter"
+                    onclick="filterTasks('pending', this)">
+                Pending
+            </button>
+
+            <button class="filter"
+                    onclick="filterTasks('completed', this)">
+                Completed
+            </button>
+
+        </div>
+
+        <!-- Task List -->
+        <ul id="taskList"></ul>
+
+        <p id="emptyMessage">No tasks available. Add your first task!</p>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
