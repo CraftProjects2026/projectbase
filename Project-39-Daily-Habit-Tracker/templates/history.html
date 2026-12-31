@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Habit History | Daily Habit Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Habit History</h1>
+
+    <p>Track your daily achievements and progress!</p>
+
+    <div class="history-section">
+
+        <h2>Habit Completion History</h2>
+
+        {% if records %}
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>Habit Name</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row in records %}
+
+                <tr>
+
+                    <td>{{ row.habit_name }}</td>
+
+                    <td>{{ row.habit_date }}</td>
+
+                    <td>
+
+                        {% if row.status == 'Completed' %}
+
+                            <span class="status-completed">
+                                Completed
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-pending">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+            <p class="empty-history">
+                No habit history available yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <a href="{{ url_for('index') }}" class="history-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

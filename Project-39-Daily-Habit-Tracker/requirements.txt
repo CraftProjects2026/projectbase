@@ -1,0 +1,19 @@
+Flask
+mysql-connector-python
+
+cursor.execute(query, (habit_id, today))
+        connection.commit()
+
+        flash("Habit marked as completed!")
+
+    except Error as e:
+
+        connection.rollback()
+        flash("Error: " + str(e))
+
+    finally:
+
+        cursor.close()
+        connection.close()
+
+    return redirect(url_for("index"))

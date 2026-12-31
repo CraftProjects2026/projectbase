@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Daily Habit Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Daily Habit Tracker</h1>
+
+    <p>Build good habits and track your daily progress!</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="summary">
+
+        <div class="card">
+            <h3>Total Habits</h3>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Completed</h3>
+            <h2>{{ completed }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending</h3>
+            <h2>{{ pending }}</h2>
+        </div>
+
+    </div>
+
+    <div class="progress-section">
+
+    <h3>Today's Progress: {{ progress }}%</h3>
+
+    <div class="progress-bar">
+        <div class="progress-fill"
+             style="width: {{ progress | default(0) | int }}%;">
+        </div>
+    </div>
+
+</div>
+
+    <div class="form-section">
+
+        <h2>Add New Habit</h2>
+
+        <form action="/add" method="POST">
+
+            <input type="text"
+                   name="habit_name"
+                   placeholder="Enter habit name"
+                   required>
+
+            <textarea name="description"
+                      placeholder="Enter description"></textarea>
+
+            <button type="submit">Add Habit</button>
+
+        </form>
+
+    </div>
+
+    <h2>My Daily Habits</h2>
+
+    {% for habit in habits %}
+
+        <div class="habit-card">
+
+            <div>
+
+                <h3>{{ habit.habit_name }}</h3>
+
+                <p>{{ habit.description }}</p>
+
+                <strong>Status: {{ habit.status }}</strong>
+
+            </div>
+
+            <div class="actions">
+
+                {% if habit.status == 'Pending' %}
+
+                    <form action="/complete/{{ habit.habit_id }}"
+                          method="POST">
+
+                        <button class="complete">
+                            Complete
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <form action="/pending/{{ habit.habit_id }}"
+                          method="POST">
+
+                        <button class="pending">
+                            Mark Pending
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+                <form action="/update/{{ habit.habit_id }}"
+                      method="POST">
+
+                    <input type="text"
+                           name="habit_name"
+                           placeholder="New habit name"
+                           required>
+
+                    <input type="text"
+                           name="description"
+                           placeholder="New description">
+
+                    <button class="edit">Update</button>
+
+                </form>
+
+                <form action="/delete/{{ habit.habit_id }}"
+                      method="POST">
+
+                    <button class="delete">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <p>No habits added yet.</p>
+
+    {% endfor %}
+
+    <a href="/history" class="history-link">
+        View Habit History
+    </a>
+
+</div>
+
+</body>
+</html>
